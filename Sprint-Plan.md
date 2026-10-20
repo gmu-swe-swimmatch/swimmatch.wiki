@@ -9,6 +9,8 @@ The above sprint covers the most vital changes to our design. Feature 1 especial
 
 # Sprint Two
 Once the first sprint is over, we can use new user stories to more accurately create a plan for the week to bring new features that people need.
+
+
 <img width="682" height="566" alt="image" src="https://github.com/user-attachments/assets/56cf1bb3-0d47-43ec-8ba6-6408e7544e95" />
 
 
