@@ -47,4 +47,4 @@ split work by user story so people weren't editing the same files at once.
 | Michael | Filters, View / Browse | | |
 | Aziz | Use case diagram | | |
 | Ayush | Register / login | Brute-force logins and a duplicate-email crash found in testing | Added a login rate limit, handled the duplicate case, wrote 26 auth tests |
-| [lead's name] | Issues, project board | | |
+| Charanraj | Issues, project board | | |
