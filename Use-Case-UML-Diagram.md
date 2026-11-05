@@ -1,1 +1,1 @@
-<img width="1663" height="1327" alt="SwimMatch_Use_Case_Diagram" src="https://github.com/user-attachments/assets/206e60da-53cf-4759-a323-862c914e69a4" />
+<img width="1080" height="925" alt="SwimMatch-Use-Case-Diagram" src="https://github.com/user-attachments/assets/d476744b-c833-4f3c-acdf-8c5675eaea82" />
