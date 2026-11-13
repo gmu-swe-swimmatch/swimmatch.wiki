@@ -1,1 +1,1 @@
-Refactored backend/routes/post.py; detailed in #20
+* Refactored backend/routes/post.py to follow business logic; detailed in [merge #20](https://github.com/gmu-swe-swimmatch/swimmatch/pull/20)
