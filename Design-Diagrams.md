@@ -116,9 +116,7 @@ sequenceDiagram
 
 ## Browse & Filter Coach Posts
 
-Functionality: swimmers browse coach recruiting posts and narrow them by division, course and grad year (User Story #2, storyboard panels 4–5).
-
-Refactor: the filter rules and database queries were inside the `list_posts()` route (UI layer). They now live in the service layer (`backend/services/posts.py`), so the route only reads the request and renders the page.
+Functionality: swimmers browse coach recruiting posts and narrow them by division, course and grad year 
 
 ### 5. Layered Architecture — Browse & Filter
 
@@ -226,7 +224,3 @@ sequenceDiagram
   UI-->>Swimmer: narrowed list + "2 filters active"
 ```
 
-**Design principles applied**
-- **Separation of concerns / Single Responsibility:** the route only handles HTTP (read the URL, render the page); the service owns the filter rules and queries.
-- **Layered dependencies flow downward:** UI → Application → Persistence. The route no longer touches the database directly.
-- **Testability:** the filter logic is now tested on its own in `tests/test_post_search.py`.
