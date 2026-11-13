@@ -1,1 +1,1 @@
-* 11/12: Refactored backend/routes/post.py to follow business logic; detailed in [merge #20](https://github.com/gmu-swe-swimmatch/swimmatch/pull/20)
+* 11/12: Michael Gortyao Refactored backend/routes/post.py to follow business logic; detailed in [merge #20](https://github.com/gmu-swe-swimmatch/swimmatch/pull/20)
