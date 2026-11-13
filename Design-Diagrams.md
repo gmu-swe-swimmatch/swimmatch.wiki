@@ -111,3 +111,122 @@ sequenceDiagram
     Route-->>Coach: redirect to post page
   end
 ```
+
+
+
+## Browse & Filter Coach Posts
+
+Functionality: swimmers browse coach recruiting posts and narrow them by division, course and grad year (User Story #2, storyboard panels 4–5).
+
+Refactor: the filter rules and database queries were inside the `list_posts()` route (UI layer). They now live in the service layer (`backend/services/posts.py`), so the route only reads the request and renders the page.
+
+### 5. Layered Architecture — Browse & Filter
+
+```mermaid
+flowchart TD
+  subgraph UI["UI Layer — what the user sees"]
+    T[posts/list.html<br/>filter dropdowns · post cards · count]
+    R[routes/posts.py<br/>list_posts]
+  end
+  subgraph APP["Application Layer — business logic"]
+    S[services/posts.py<br/>parse_post_filters · search_posts<br/>available_grad_years · count_active_filters]
+  end
+  subgraph DATA["Persistence Layer — storage"]
+    P[Post model]
+    DB[(SQLite via SQLAlchemy)]
+  end
+  T -- "GET /posts/?division=&course=&grad_year=" --> R
+  R --> S
+  S --> P
+  P --> DB
+  R --> T
+```
+
+### 6. Conceptual Class Diagram — Browse & Filter
+
+```mermaid
+classDiagram
+  class Swimmer {
+    name
+  }
+  class Coach {
+    name
+  }
+  class Post {
+    program name
+    division
+    course
+    graduation year
+  }
+  class FilterCriteria {
+    division
+    course
+    graduation year
+  }
+  Coach "1" --> "many" Post : publishes
+  Swimmer "1" --> "1" FilterCriteria : chooses
+  FilterCriteria "1" --> "many" Post : matches
+```
+
+### 7. Detailed Class Diagram — Browse & Filter
+
+```mermaid
+classDiagram
+  class PostsRoutes {
+    <<routes/posts.py>>
+    +list_posts() Response
+  }
+  class PostService {
+    <<services/posts.py>>
+    +parse_post_filters(division: str, course: str, grad_year: str) dict
+    +search_posts(filters: dict) list~Post~
+    +available_grad_years() list~int~
+    +count_active_filters(filters: dict) int
+  }
+  class Post {
+    <<models/post.py>>
+    +id: int
+    +coach_id: int
+    +program_name: str
+    +division: str
+    +course: str
+    +grad_year: int
+    +created_at: datetime
+  }
+  PostsRoutes ..> PostService : calls
+  PostService ..> Post : queries
+```
+
+### 8. Sequence Diagram — Swimmer Filters Coach Posts
+
+```mermaid
+sequenceDiagram
+  actor Swimmer
+  participant UI as posts/list.html
+  participant Route as list_posts()
+  participant Service as PostService
+  participant Model as Post (SQLAlchemy)
+  participant DB as SQLite
+
+  Swimmer->>UI: choose Division = NCAA D2, Grad year = 2027, click Filter
+  UI->>Route: GET /posts/?division=NCAA D2&grad_year=2027
+  Route->>Service: parse_post_filters(division, course, grad_year)
+  Service-->>Route: filters (unknown values become "All")
+  Route->>Service: search_posts(filters)
+  Service->>Model: select(Post).where(...).order_by(newest)
+  Model->>DB: SELECT ... FROM posts WHERE ...
+  DB-->>Model: matching rows
+  Model-->>Service: list of Post
+  Service-->>Route: posts
+  Route->>Service: available_grad_years()
+  Service-->>Route: [2027, 2028, ...]
+  Route->>Service: count_active_filters(filters)
+  Service-->>Route: 2
+  Route-->>UI: render list.html(posts, filters, count)
+  UI-->>Swimmer: narrowed list + "2 filters active"
+```
+
+**Design principles applied**
+- **Separation of concerns / Single Responsibility:** the route only handles HTTP (read the URL, render the page); the service owns the filter rules and queries.
+- **Layered dependencies flow downward:** UI → Application → Persistence. The route no longer touches the database directly.
+- **Testability:** the filter logic is now tested on its own in `tests/test_post_search.py`.
