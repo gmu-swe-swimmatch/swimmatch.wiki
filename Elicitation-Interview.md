@@ -1,4 +1,4 @@
-# (Originally conducted, written, and uploaded by Deniz Okyay, now relocated to Wiki)
+*Originally conducted, written, and uploaded by Deniz Okyay, now relocated to Wiki*
 
 # Elicitation — User Interview 01
 
