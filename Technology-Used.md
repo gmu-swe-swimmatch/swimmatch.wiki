@@ -1,3 +1,7 @@
-Python is the primary language used, with HTML and CSS being used for UI purposes. Flask is the backbone of our web application, while SQLAlchemy and SQLite is used for database and account purposes.
-
-Claude was the primary choice of LLM used for debugging.
+* Python 3.10: Primary language used
+* Flask: Backbone of the web application, routing, and application config.
+* SQLALchemy/SQLite: database, models, and queries
+* Flask-Login: Auth and user management
+* Werkzeug: Password hashing and verification
+* Jinja2, HTML, CSS, Javascript: UI
+* Pytest: Authentication and authorization tests, as well as login-throttling.
